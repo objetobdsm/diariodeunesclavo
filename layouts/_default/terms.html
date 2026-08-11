@@ -17,7 +17,7 @@
       {{ end }}
 
       <a href="{{ $term.Page.RelPermalink }}">
-        {{ $term.Page.Title }}
+        {{ $term.Page.Title | lower }}
         <span>({{ $term.Count }})</span>
       </a>
 
