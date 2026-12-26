@@ -1,4 +1,4 @@
-{{ range .Site.Data.enlaces }}
+{{ range hugo.Data.enlaces }}
   <div style="margin-bottom: 15px;">
     <details style="border: 1px solid #3a3a3a; border-radius: 8px; background: #1a1a1a; transition: all 0.3s ease;">
       <summary style="cursor: pointer; padding: 12px 15px; font-size: 0.9em; font-weight: 600; color: #ecf0f1; list-style: none; display: flex; align-items: center; justify-content: space-between;">
@@ -22,51 +22,57 @@
           <p style="margin: 0 0 10px 0; font-size: 0.85em; color: #95a5a6; font-style: italic;">Últimas entradas:</p>
           <ul style="margin: 0; padding-left: 20px;">
             {{ $feedURL := .feed }}
-            {{ with resources.GetRemote $feedURL }}
-              {{ with .Err }}
-                <li style="color: #e74c3c; font-size: 0.9em;">⚠️ No se pudo cargar el feed: {{ . }}</li>
-              {{ else }}
-                {{ $feed := .Content | unmarshal }}
-                {{ $items := slice }}
-                {{ if isset $feed "items" }}
-                  {{ $items = $feed.items }}
-                {{ else if isset $feed "channel" }}
-                  {{ if isset $feed.channel "item" }}
-                    {{ $items = $feed.channel.item }}
+            {{ $recurso := resources.GetRemote $feedURL }}
+            {{ if $recurso }}
+              {{ $contenido := $recurso.Content }}
+              {{ if $contenido }}
+                {{ $feed := $contenido | unmarshal }}
+                {{ if $feed }}
+                  {{ $items := slice }}
+                  {{ if isset $feed "items" }}
+                    {{ $items = $feed.items }}
+                  {{ else if isset $feed "channel" }}
+                    {{ if isset $feed.channel "item" }}
+                      {{ $items = $feed.channel.item }}
+                    {{ end }}
+                  {{ else if isset $feed "feed" }}
+                    {{ if isset $feed.feed "entry" }}
+                      {{ $items = $feed.feed.entry }}
+                    {{ end }}
                   {{ end }}
-                {{ else if isset $feed "feed" }}
-                  {{ if isset $feed.feed "entry" }}
-                    {{ $items = $feed.feed.entry }}
-                  {{ end }}
-                {{ end }}
-                {{ if gt (len $items) 0 }}
-                  {{ range first 3 $items }}
-                    <li style="margin-bottom: 8px; font-size: 0.95em;">
-                      {{ $link := "" }}
-                      {{ if isset . "link" }}
-                        {{ if reflect.IsMap .link }}
-                          {{ $link = .link.href }}
-                        {{ else }}
-                          {{ $link = .link }}
+                  {{ if gt (len $items) 0 }}
+                    {{ range first 3 $items }}
+                      <li style="margin-bottom: 8px; font-size: 0.95em;">
+                        {{ $link := "" }}
+                        {{ if isset . "link" }}
+                          {{ if reflect.IsMap .link }}
+                            {{ $link = .link.href }}
+                          {{ else }}
+                            {{ $link = .link }}
+                          {{ end }}
                         {{ end }}
-                      {{ end }}
-                      {{ $titulo := "" }}
-                      {{ if isset . "title" }}
-                        {{ if reflect.IsMap .title }}
-                          {{ $titulo = .title.T }}
-                        {{ else }}
-                          {{ $titulo = .title }}
+                        {{ $titulo := "" }}
+                        {{ if isset . "title" }}
+                          {{ if reflect.IsMap .title }}
+                            {{ $titulo = .title.T }}
+                          {{ else }}
+                            {{ $titulo = .title }}
+                          {{ end }}
                         {{ end }}
-                      {{ end }}
-                      <a href="{{ $link }}" target="_blank" rel="noopener" style="color: #3498db; text-decoration: none;">{{ $titulo }}</a>
-                    </li>
+                        <a href="{{ $link }}" target="_blank" rel="noopener" style="color: #3498db; text-decoration: none;">{{ $titulo }}</a>
+                      </li>
+                    {{ end }}
+                  {{ else }}
+                    <li style="color: #f39c12; font-size: 0.9em;">No se encontraron entradas en el feed.</li>
                   {{ end }}
                 {{ else }}
-                  <li style="color: #f39c12; font-size: 0.9em;">No se encontraron entradas en el feed.</li>
+                  <li style="color: #e74c3c; font-size: 0.9em;">⚠️ Error al parsear el feed.</li>
                 {{ end }}
+              {{ else }}
+                <li style="color: #e74c3c; font-size: 0.9em;">⚠️ Feed sin contenido.</li>
               {{ end }}
             {{ else }}
-              <li style="color: #e74c3c; font-size: 0.9em;">⚠️ No se pudo conectar con el feed.</li>
+              <li style="color: #e74c3c; font-size: 0.9em;">⚠️ No se pudo cargar el feed.</li>
             {{ end }}
           </ul>
         {{ else }}

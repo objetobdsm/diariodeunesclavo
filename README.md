@@ -40,3 +40,4 @@ Toda la documentación del proyecto se encuentra en la carpeta `docs/`.
 ## Estado del proyecto
 
 🚧 Segunda edición en desarrollo.
+
