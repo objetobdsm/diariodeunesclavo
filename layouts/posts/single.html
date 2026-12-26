@@ -1,0 +1,46 @@
+{{ define "main" }}
+
+<article class="post-single">
+
+  <h1>{{ .Title }}</h1>
+
+  <div class="post-meta">
+    {{ partial "fecha.html" .Date }}
+  </div>
+
+  <div class="post-content">
+    {{ .Content }}
+  </div>
+
+  {{ with .Params.tags }}
+  <div class="post-tags">
+    {{ range $index, $tag := . }}
+      {{ if $index }} · {{ end }}
+      <a href="/tags/{{ $tag | urlize }}/">{{ $tag }}</a>
+    {{ end }}
+  </div>
+  {{ end }}
+
+  <hr>
+
+  <nav class="chapter-nav">
+    <div class="chapter-prev">
+      {{ with .PrevInSection }}
+        <a href="{{ .RelPermalink }}">← más reciente</a>
+      {{ end }}
+    </div>
+
+    <div class="chapter-archive">
+      <a href="/archivo/">archivo</a>
+    </div>
+
+    <div class="chapter-next">
+      {{ with .NextInSection }}
+        <a href="{{ .RelPermalink }}">más antigua →</a>
+      {{ end }}
+    </div>
+  </nav>
+
+</article>
+
+{{ end }}

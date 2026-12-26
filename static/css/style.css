@@ -329,19 +329,18 @@ h3{
 
 
 /* ==========================================================
-   imágenes
+   imágenes (Opción Nuclear - Solo para /static/style.css)
    ========================================================== */
 
-.post-content img{
-
-  display:block;
-
-  max-width:100%;
-
-  height:auto;
-
-  margin:2rem auto;
-
+.post-single img, 
+article img, 
+.content img {
+  max-width: 100% !important;
+  width: auto !important;
+  height: auto !important;
+  display: block !important;
+  margin: 2rem auto !important;
+  object-fit: contain !important;
 }
 
 

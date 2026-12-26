@@ -23,24 +23,14 @@
 
   <hr>
 
-  <nav class="chapter-nav">
-
-    <div class="chapter-prev">
-      {{ with .NextInSection }}
-        <a href="{{ .RelPermalink }}">← más reciente</a>
-      {{ end }}
-    </div>
-
-    <div class="chapter-archive">
-      <a href="/archivo/">archivo</a>
-    </div>
-
-    <div class="chapter-next">
-      {{ with .PrevInSection }}
-        <a href="{{ .RelPermalink }}">más antigua →</a>
-      {{ end }}
-    </div>
-
+  <nav style="background-color: red; color: white; padding: 20px; font-weight: bold; border: 2px solid yellow; margin: 2rem 0;">
+    🔍 DIAGNÓSTICO HUGO:
+    <br>
+    Páginas totales en la web: {{ len .Site.RegularPages }}
+    <br>
+    ¿Hay página anterior? {{ if .Prev }} SÍ ✅ {{ else }} NO ❌ {{ end }}
+    <br>
+    ¿Hay página siguiente? {{ if .Next }} SÍ ✅ {{ else }} NO ❌ {{ end }}
   </nav>
 
 </article>

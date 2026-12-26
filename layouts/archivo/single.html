@@ -1,54 +1,39 @@
 {{ define "main" }}
 
-<article class="page">
+<p style="background: lime; color: black; padding: 10px; font-weight: bold;">✅ ESTOY LEYENDO layouts/archivo/single.html</p>
+
+<article class="post-single">
 
   <h1>{{ .Title }}</h1>
 
-<p style="color:red;font-size:2rem;">PRUEBA ARCHIVO</p>
+  <div class="post-meta">
+    {{ partial "fecha.html" .Date }}
+  </div>
 
-  {{ .Content }}
+  <div class="post-content">
+    {{ .Content }}
+  </div>
 
-  {{ $posts := where site.RegularPages "Section" "posts" }}
-
-  {{ range ($posts.GroupByDate "2006") }}
-
-    <details class="archive-year">
-
-      <summary>
-        {{ .Key }}
-        <span>({{ len .Pages }})</span>
-      </summary>
-
-      {{ range (.Pages.GroupByDate "January") }}
-
-        <details class="archive-month">
-
-          <summary>
-            {{ .Key }}
-            <span>({{ len .Pages }})</span>
-          </summary>
-
-          <ul>
-
-            {{ range .Pages.ByDate.Reverse }}
-
-              <li>
-                <a href="{{ .RelPermalink }}">
-                  {{ .Date.Format "02" }} · {{ .Title }}
-                </a>
-              </li>
-
-            {{ end }}
-
-          </ul>
-
-        </details>
-
-      {{ end }}
-
-    </details>
-
+  {{ with .Params.tags }}
+  <div class="post-tags">
+    {{ range $index, $tag := . }}
+      {{ if $index }} · {{ end }}
+      <a href="/tags/{{ $tag | urlize }}/">{{ $tag }}</a>
+    {{ end }}
+  </div>
   {{ end }}
+
+  <hr>
+
+  <nav style="background-color: red; color: white; padding: 20px; font-weight: bold; border: 2px solid yellow; margin: 2rem 0;">
+    🔍 DIAGNÓSTICO HUGO:
+    <br>
+    Páginas totales en la web: {{ len .Site.RegularPages }}
+    <br>
+    ¿Hay página anterior? {{ if .Prev }} SÍ ✅ {{ else }} NO ❌ {{ end }}
+    <br>
+    ¿Hay página siguiente? {{ if .Next }} SÍ ✅ {{ else }} NO ❌ {{ end }}
+  </nav>
 
 </article>
 
