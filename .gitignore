@@ -8,3 +8,108 @@ __pycache__/
 Thumbs.db
 
 /backups/
+# ==========================================================
+# .gitignore - diario de un esclavo
+# ==========================================================
+# Lo que NO debe subir a GitHub (y por tanto, a Netlify).
+# Todo lo que está aquí es generado, caché o basura local.
+# ==========================================================
+
+
+# ==========================================================
+# Artefactos de Hugo (se regeneran solos)
+# ==========================================================
+
+# Carpeta de salida: el HTML final que genera Hugo.
+# Netlify la construye por su cuenta, no hace falta subirla.
+public/
+
+# Caché interna de recursos de Hugo (imágenes procesadas, etc.)
+resources/
+
+# Archivo de bloqueo de la build de Hugo
+.hugo_build.lock
+
+
+# ==========================================================
+# Papelera de limpieza del proyecto
+# ==========================================================
+
+# Carpeta donde movemos archivos obsoletos, layouts huérfanos,
+# páginas incompletas y basura de migraciones.
+# Hugo la ignora por completo, pero Git tampoco debe subirla.
+_papelera/
+
+
+# ==========================================================
+# Sistema operativo
+# ==========================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+.Trash-*
+
+
+# ==========================================================
+# Editores de texto / IDEs
+# ==========================================================
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# JetBrains (PyCharm, IntelliJ, etc.)
+.idea/
+*.iml
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim / Nano / Emacs
+*.swp
+*.swo
+*~
+.#*
+\#*#
+
+
+# ==========================================================
+# Logs y temporales
+# ==========================================================
+
+*.log
+*.tmp
+*.bak
+*.orig
+
+
+# ==========================================================
+# Python (por los scripts de tools/ y conversión a EPUB)
+# ==========================================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+
+# ==========================================================
+# Netlify (archivos locales de su CLI)
+# ==========================================================
+
+.netlify/
